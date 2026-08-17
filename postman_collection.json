@@ -1,0 +1,216 @@
+{
+  "info": {
+    "_postman_id": "task2-support-ticket-automation-2026",
+    "name": "Task 2 - Support Ticket Automation API",
+    "description": "Postman collection for the Client Support Ticket Automation & AI Classification System.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8001"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. Create Billing Ticket",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/tickets",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tickets"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"Rahul Sharma\",\n  \"email\": \"rahul@example.com\",\n  \"subject\": \"Payment deducted twice\",\n  \"description\": \"My account was charged twice for the same order and I need the duplicate payment refunded.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Create Technical Ticket",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/tickets",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tickets"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"Priya Shah\",\n  \"email\": \"priya@example.com\",\n  \"subject\": \"Application crashing\",\n  \"description\": \"The application crashes whenever I open the reports page.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4. Create Account Ticket",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/tickets",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tickets"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"Amit Mehta\",\n  \"email\": \"amit@example.com\",\n  \"subject\": \"Cannot login to my account\",\n  \"description\": \"I forgot my password and cannot access my account.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Create Critical Security Ticket",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/tickets",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tickets"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"Vikas Patel\",\n  \"email\": \"vikas@example.com\",\n  \"subject\": \"My account has been hacked\",\n  \"description\": \"Someone has taken over my account, changed my password, and I cannot access my account. This is a critical security issue.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6. Get All Tickets",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tickets",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tickets"
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. Get Ticket By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tickets/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tickets",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "8. Pagination",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/tickets",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tickets"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "page_size",
+              "value": "2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "9. Validation Test",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/tickets",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "tickets"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customer_name\": \"\",\n  \"email\": \"invalid-email\",\n  \"subject\": \"\",\n  \"description\": \"\"\n}"
+        }
+      }
+    }
+  ]
+}
